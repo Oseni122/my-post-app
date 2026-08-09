@@ -1,40 +1,39 @@
-import { useState,useEffect } from "react";
-function App(){
-  const[posts,setPosts]=useState([]);
-  const[loading,setLoading]=useState(true);
-  const[error,setError]=useState(null);
-  async function getPosts(){
-    try{
-      const response= await fetch("https://jsonplaceholder.typicode.com/posts");
-      const data= await response.json()
-        setPosts(data);
-    }
-    catch(error) {
-      setError("failed to load post");
-    }finally{
-      setLoading(false);
-    }
-  }
-  useEffect(() =>{
-    getPosts();
-  },[]);
-  if(loading){
-    return <h1>loading...</h1>;
-  }
-  if(error){
-    return <h1>{error}</h1>;
-  }
-  return(
-    <div>
-      <h1>POST APP</h1>
-      {posts.map((post)=>(
-        <div key={post.id}>
-          <h2>{post.title}</h2>
-          <p>{post.body}</p>
-    
-        </div>
-      ))}
-    </div>
+import "./App.css";
+import {
+  BrowserRouter,
+  Router,
+  Routes,
+  Route,
+  Link
+}from "react-router-dom";
+import Home from "./pages/Home";
+import Product from "./pages/Product";
+import ProductDetails from "./pages/ProductDetails";
+import About from "./pages/AboutMe";
+
+function App() {
+  return (
+    <BrowserRouter>
+
+      <nav className="navbar">
+        <Link to="/">Home</Link>{" | "}
+        <Link to="/products">Products</Link>{" | "}
+        <Link to="/about">About</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+
+        <Route path="/products" element={<Product />} />
+
+        <Route
+          path="/products/:id"
+          element={<ProductDetails />}
+        />
+        <Route path="/about" element={<About />} />
+
+      </Routes>
+    </BrowserRouter>
   );
 }
 export default App;
