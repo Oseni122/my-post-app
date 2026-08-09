@@ -6,9 +6,9 @@ import {
   Route,
   Link
 }from "react-router-dom";
-import Home from "./pages/Home";
-import Product from "./pages/Product";
-import ProductDetails from "./pages/ProductDetails";
+import Home from "./pages/home";
+import Product from "./pages/product";
+import ProductDetails from "./pages/productdetails";
 import About from "./pages/AboutMe";
 
 function App() {
